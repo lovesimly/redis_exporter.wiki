@@ -16,7 +16,17 @@ source /etc/profile
     $ cd redis_exporter
     $ go build
     $ ./redis_exporter <flags>
+若为虚拟机，主机无法访问，需要关机虚拟机防火墙，也有可能是防火墙没有开启相应端口
+总结一下，原来是CentOS7防火墙没有开启端口3032，开启的方法为（老版本或其他linux版请自行百度）：
+
+[plain] view plain copy
+[root@localhost sysconfig]# firewall-cmd --permanent --add-port=3032/tcp  
+success  
+[root@localhost sysconfig]# firewall-cmd --reload  
+
 ## 3.redis部署
 ### cp redis/src/redis-cli /usr/bin
 ### 修改redis/redis.conf 端口port 6379
 ### 启动 src/redis-server &
+## 
+
